@@ -1,0 +1,5 @@
+- insert:
+    - id: brbns-main
+      name: "@xyb-community/brbns-workbench"
+      config:
+        root: !!js dshHomePath('brbns')

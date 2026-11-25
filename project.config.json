@@ -1,0 +1,16 @@
+{
+  "packageName": "@xyb-community/brbns-workbench",
+  "title": "小蓝宝 · 蓝色橡皮疱样痣综合征工作台 (BRBNS)",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/brbns-workbench",
+  "description": "面向蓝色橡皮疱样痣综合征（BRBNS · 小蓝宝 BrbnsPal · 罕见病 #10 / 国家目录 #57）患者与照护者的本机优先工作台：TEK/TIE2 基因体细胞嵌合与胃肠道/皮肤病灶分布原话、血红蛋白/铁蛋白/D-二聚体/纤维蛋白原/西罗莫司谷浓度/甘油三酯/消化道病灶数/出血评分 4 组 8 项指标与一图秀、Sirolimus (西罗莫司)/内镜硬化套扎/外科切除/补铁输血历程与 LIC 凝血防线专护",
+  "slug": "brbns",
+  "targetUsers": "BRBNS（蓝色橡皮疱样痣综合征）患儿家长与成人患者、照护者及血管畸形/消化内镜/血液随访团队",
+  "scenario": "蓝色橡皮疱样痣综合征累及皮肤与胃肠道多发静脉畸形，需要长期追踪慢性隐匿出血所致缺铁性贫血、西罗莫司谷浓度与血脂/感染耐受、LIC 局部血管内凝血风险及内镜/手术历程",
+  "completion": "完成 4 组 8 项贫血/凝血/靶向/消化道指标、一图秀双基线样条、TEK 突变与病灶分布记录、ClinicalTrials.gov 真实试验匹配、22 节病种百科与双门禁/视觉验收后装机交付",
+  "coreFlow": [
+    "录入 BRBNS 皮肤与胃肠道病灶分布、TEK/TIE2 基因检测原话、基线血红蛋白/铁蛋白/D-二聚体及既往内镜硬化或输血史",
+    "追踪血红蛋白、铁蛋白、D-二聚体、纤维蛋白原、西罗莫司谷浓度与出血/便潜血评分趋势，联动 Sirolimus 用药安全与临床试验匹配"
+  ],
+  "layoutMode": "business-first",
+  "businessWidth": 0.6
+}
