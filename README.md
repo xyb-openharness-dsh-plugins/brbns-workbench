@@ -1,44 +1,57 @@
-# 小蓝宝 · 蓝色橡皮疱样痣综合征工作台 (BRBNS)
+# 小蓝宝 BrbnsPal · 蓝色橡皮疱样痣综合征工作台 (BRBNS)
 
-面向蓝色橡皮疱样痣综合征（BRBNS · 小蓝宝 BrbnsPal · 罕见病 #10 / 国家目录 #57）患者与照护者的本机优先工作台：TEK/TIE2 基因体细胞嵌合与胃肠道/皮肤病灶分布原话、血红蛋白/铁蛋白/D-二聚体/纤维蛋白原/西罗莫司谷浓度/甘油三酯/消化道病灶数/出血评分 4 组 8 项指标与一图秀、Sirolimus (西罗莫司)/内镜硬化套扎/外科切除/补铁输血历程与 LIC 凝血防线专护
+面向蓝色橡皮疱样痣综合征（BRBNS · 小蓝宝 BrbnsPal · 罕见病 #10 / 中国《第一批罕见病目录》#57 · `ORPHA:1059`）患者与照护者的本机优先工作台：皮肤与胃肠道静脉畸形分布及病灶组织 *TEK*（*TIE2*）体细胞双突变原话记录、血红蛋白/血清铁蛋白/D-二聚体/血浆纤维蛋白原/西罗莫司全血谷浓度/空腹甘油三酯/内镜可视病灶数/消化道出血评分 4 组 8 项指标与一图秀、西罗莫司/消化内镜硬化套扎/保肠外科/补铁输血与局部血管内凝血（LIC）防线专护。
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+> **诚实与边界声明**：**0 患者访谈 / 0 临床审核**。本工作台仅用于本机数据整理、趋势可视化与复诊沟通准备，绝不替代临床诊断、基因报告判读、内镜/外科指征评估或个体化给药决策。
+
+## 疾病概要
+
+### 1. 定义
+蓝色橡皮疱样痣综合征（Blue Rubber Bleb Nevus Syndrome，BRBNS，又称 Bean 综合征）是一种罕见的先天性或幼年起病多灶性慢流速静脉畸形综合征（ISSVA 分类归属慢流速静脉畸形，非增殖性婴幼儿血管瘤）。皮肤可见橡皮奶嘴样可压缩蓝疱、皮下深部蓝紫色包块及掌跖痛性结节；胃肠道（尤以空肠、回肠密集）多发紫蓝色静脉畸形可引起慢性隐匿出血、重度缺铁性贫血及急性小肠套叠。大多数散发性 BRBNS 由受累内皮细胞内 *TEK*（*TIE2*）基因体细胞顺式双突变驱动（外周血常规测序常呈阴性，分子检测通常需采皮肤或胃肠道病灶组织行高深度 NGS 或 ddPCR）。
+
+### 2. 医学资料规范和指南情况
+- **Orphanet**：[Blue rubber bleb nevus syndrome (ORPHA:1059)](https://www.orpha.net/en/disease/detail/1059)（官方条目入口）
+- **ISSVA**：[ISSVA Classification for Vascular Anomalies](https://www.issva.org/classification)（国际脉管异常分类入口）
+- **MedlinePlus Genetics (NIH)**：[TEK Gene (TIE2)](https://medlineplus.gov/genetics/gene/tek/)（公开全文已取得）
+- **NCBI MedGen**：[Blue rubber bleb nevus syndrome (C0206733)](https://www.ncbi.nlm.nih.gov/medgen/C0206733)（官方词条入口）
+- **U.S. FDA Drugs@FDA**：[Rapamune (sirolimus) NDA 021083](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&varApplNo=021083)（官方监管检索入口）
+- **NCI CTCAE v5.0**：[Quick Reference PDF](https://ctep.cancer.gov/protocoldevelopment/electronic_applications/docs/CTCAE_v5_Quick_Reference_5x7.pdf)（公开 PDF 原件已取得）
+- **NORD**：[Blue Rubber Bleb Nevus Syndrome](https://rarediseases.org/rare-diseases/blue-rubber-bleb-nevus-syndrome/)（第三方患者科普入口）
+- **ClinicalTrials.gov**：本台已存档 2026-11-25 实采清洗快照 **37 条**（含中国研究中心 **6 条**，已硬性剔除健康受试者与预防性疫苗研究）；登记状态一律未核实，完整档案以 [ClinicalTrials.gov 官方检索页](https://clinicaltrials.gov/search?cond=Blue+Rubber+Bleb+Nevus+Syndrome) 为准。
+
+### 3. 目前治疗全景概要
+BRBNS 多学科管理涵盖五类主要手段：mTOR 抑制剂西罗莫司（Sirolimus / 雷帕霉素，监测稳态谷浓度 `5–15 ng/mL`、空腹甘油三酯、口腔黏膜炎与感染/禁活疫苗防线）、消化内镜微创止血（双气囊小肠镜聚多卡醇泡沫硬化、套扎、钛夹、APC，术后防迟发穿孔）、保肠原则外科手术（急性小肠套叠急腹症或局灶楔形切除防短肠综合征）、口服/静脉补铁（口服铁剂宜用免疫法 FIT 便潜血）与限制性红细胞输注、以及局部血管内凝血（LIC，纤维蛋白原 `<1.0–1.5 g/L`）围操作期低分子肝素（LMWH）桥接。
+
+> 以上是文献与指南里列出的手段类别，按受累器官与病情轻重排列，不代表任何一项适合你。选哪一个，这一句需要问你的医生。
+
+### 4. 发展趋势
+- **2017-01**：Soblet 等人在 *Journal of Investigative Dermatology*（PMID: 27895300）报道散发性 BRBNS 受累静脉畸形组织存在 *TEK*（*TIE2*）体细胞顺式双突变。
+- **2018-05**：中国国家卫健委等五部门将蓝色橡皮疱样痣综合征纳入《第一批罕见病目录》第 57 号，2019 年发布对应诊疗指南章节。
+- **2018–2026**：截至 2026-11-25，本台实采 ClinicalTrials.gov 相关研究 37 条（干预性 30 条、观察性 7 条、含中国中心 6 条），涵盖直接针对 BRBNS 的西罗莫司中国 IV 期研究（`NCT03767660`）、复发性小肠出血内镜治疗研究（`NCT02716545`）、VASE III 期西罗莫司研究（`NCT02638389`）、TIE2/PIK3CA 通路靶向研究（`NCT07543822`）及痛性静脉畸形合并 LIC 直接口服抗凝药研究（`NCT06729034`）。
 
 ## 开发顺序
 
-先共创SPEC和候选数据关系，再交付HTML交互工作台；由用户确认对应版本/模块后，复核SCHEMA/API并实现生产功能。确认记录见docs/PROTOTYPE-REVIEW.md；模型不依赖前端Tab/流程。模板骨架不是业务已确认。
+已按 M0–M6 规范完成临床规格（[docs/CLINICAL_SPEC.md](docs/CLINICAL_SPEC.md)）、SQLite 25 表冻结迁移（`schema/0001_initial.sql`）、`prototypes/v0.1` 交互原型与 `public/` 白名单定点移植、DSH Desktop `customFrame: true` 客户端外壳（`src/client.js` → `lib/client.js`）及全链路单测与无头浏览器探针验证。
 
 ## 当前能力
 
-- 一个 DSH 工作台注册、认证的健康接口、版本展示与标准/大字切换。
-- 已明确选择布局：business-first。business-first 使用 customFrame；模板不创建会话或复制聊天。需要 AI 协助时按官方合同接入原生 conversation 和会话管理。
-- 无业务数据库、无演示患者、无真实密钥；所有业务页按确认 spec 逐项实现。
+- **4 组 × 8 项核心指标与 194px 3D 翻转卡**：血红蛋白（Hb）、血清铁蛋白（Ferritin）、D-二聚体（FEU）、血浆纤维蛋白原（Clauss 法）、西罗莫司全血谷浓度（TDM）、空腹甘油三酯（TG）、内镜可视胃肠道病灶数、消化道出血与便潜血评分（`GI_BLEED_SCORE` 0–4 分离散量表）。
+- **多指标病情一图秀**：5 刻度横轴、顶部系列图例、右侧去重叠末端标签、治疗事件泳道；`GI_BLEED_SCORE` 严格渲染为离散圆点无连线。
+- **本机 SQLite 持久化与三出口私密隔离**：`feelings_logs` 缺省 `is_private = 1`，看板摘要 / 复诊导出 / AI 上下文三出口共用 `filterPublicRecords()` 强制隔离。
+- **ClinicalTrials.gov 37 条真实试验快照与粗筛引擎**：三要素 + `.tc-score` + 健康受试者/预防性疫苗硬性排除（`pct: 0, tier: '硬性条件不满足'`）。
+- **DSH Desktop 原生 AI 对话桥接**：`customFrame: true`（`businessWidth: 0.65`），直渲 `conversation`，`newSession` + `defaultWorkspace` 契约，草稿只填入不自动发送。
 
 ## 开发与本地验收
 
-需要 Node.js 22+、Git、包管理器和可用 DSH Desktop；采用 SQLite 时另核验 node:sqlite 版本条件。宿主 peers 的范围仅是模板基线，请与目标 Desktop 实际依赖核对。
+需要 Node.js 22+（内置 `node:sqlite`）。
 
 ```bash
-npm install
+npm run build
 npm run check
+npm run audit
+npm run probe:page-view
+npm run probe:primer
 npm run pack:check
-npm pack
 ```
 
-`npm run check` 只保证"能装"（语法 + 装包合同），第一天就该是绿的。`npm run audit` 管"还是不是家族里的一员"：版本三处一致、`lib/layout.js` 面板参数单一来源、检查链完整、文档与密钥卫生，**只看代码与文件，不看文档自述**。新项目刚生成时 audit 必然有 fail，那是待办清单；交付/发布前必须清零，存在 fail 不得发布（`npm run release:check` 一次跑完两者）。
-
-跑的时间点：**每次改完**跑 `check`；**G2 原型确认后、写业务代码前**先跑一次 `audit`（这时缺的多是 `lib/layout.js`、`VERSION` 这类结构，越早补越便宜）；**交付/装机前**必须跑 `release:check`；**发布或投稿前**把 `npm run audit --json` 的 `xx/xx 通过 · N 失败 · M 待人工` 抄进 `docs/RELEASE.md` 的「家族一致性」一行。`✗` 是结构缺口（补齐，或在 `docs/DEV-REQUIREMENTS-<日期>.md` 写明偏离理由并由用户确认），`!` 是需人工判断的项（逐条给「已人工确认 / 确实没有」）。
-
-`npm install` 可能按 npm 策略解析 peer；勿为消警告重复打包宿主 runtime。客户端本身是单文件；引入 TS/组件库后需添加构建步骤并保留单文件导出。
-
-本地安装入口以当前 Desktop/CLI 帮助为准。安装后按 [docs/06-VALIDATION-AND-RELEASE.md](docs/06-VALIDATION-AND-RELEASE.md) 与官方自测完成真实 UI 验收，并填写 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。静态检查不代表已加载。
-
-Logo 来源与使用限制见 assets/README.md。许可证、作者、仓库/发布策略由本项目维护者确认后填写；模板默认为 private/UNLICENSED。
-
-感谢小x宝社区、DataElement 社区，以及 sam / hhx / 繁华的 ❤️ 贡献。
-
-初始化来源记录见 `.dsh-wb-starter.json`。更新社区脚手架不会覆盖本项目；需要升级时先用相同确认配置在临时目录生成，再审阅差异。CLI 用法见 [docs/CLI-GIT.md](docs/CLI-GIT.md)。
-
-## HTML先行与数据演进
-
-业务开发前先交付HTML交互工作台原型、实际预览并由用户确认版本/hash和范围。数据设计先区分领域事实、流程状态和页面读模型，走查前端/流程变化、兼容与迁移；原型对象不直接作为表。见[规范](docs/14-HTML-AND-DATA-CONTRACT.md)。
+感谢小x宝社区、DataElement 社区，以及 sam / hhx / 繁华的贡献。

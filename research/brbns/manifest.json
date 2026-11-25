@@ -1,0 +1,70 @@
+{
+  "disease": "Blue Rubber Bleb Nevus Syndrome (BRBNS)",
+  "diseaseZh": "蓝色橡皮疱样痣综合征",
+  "source": "ClinicalTrials.gov API v2",
+  "snapshotDate": "2026-11-25",
+  "retrievedAt": "2026-11-25T12:45:49.510Z",
+  "recordCount": 37,
+  "dbCount": 37,
+  "chinaSiteCount": 6,
+  "sourceStatusRows": 7,
+  "queries": [
+    {
+      "query": "Blue Rubber Bleb Nevus Syndrome",
+      "source_id": "ctgov-brbns",
+      "state": "ok",
+      "total_count": 4,
+      "fetched_count": 4
+    },
+    {
+      "query": "Blue Rubber Bleb / Bean Syndrome / BRBNS",
+      "source_id": "ctgov-bean-syndrome",
+      "state": "ok",
+      "total_count": 4,
+      "fetched_count": 4
+    },
+    {
+      "query": "TEK / TIE2 Mutant Venous & Vascular Malformation",
+      "source_id": "ctgov-tek-tie2",
+      "state": "ok",
+      "total_count": 5,
+      "fetched_count": 5
+    },
+    {
+      "query": "Venous Malformations + Sirolimus",
+      "source_id": "ctgov-sirolimus-vm",
+      "state": "ok",
+      "total_count": 6,
+      "fetched_count": 6
+    },
+    {
+      "query": "Vascular Malformations + Sirolimus",
+      "source_id": "ctgov-sirolimus-vascular",
+      "state": "ok",
+      "total_count": 32,
+      "fetched_count": 32
+    },
+    {
+      "query": "Venous Malformations (Targeted/Sclerotherapy/LIC)",
+      "source_id": "ctgov-vm-targeted-sclero",
+      "state": "ok",
+      "total_count": 23,
+      "fetched_count": 23
+    },
+    {
+      "query": "Slow-Flow / GI / Cutaneous Venous Malformations",
+      "source_id": "ctgov-slow-flow-vascular",
+      "state": "ok",
+      "total_count": 8,
+      "fetched_count": 8
+    }
+  ],
+  "files": {
+    "trials.jsonl": {
+      "sha256": "9e90a1203a66249a7a820c3cfe93074021fd24254ebb6dcab128ab3d968f2891"
+    },
+    "trials.sqlite": {
+      "sha256": "21b5a041d4395d3cf5df5939a6d94c2231ab7ca1f2525fb268382e324311bc28"
+    }
+  }
+}
